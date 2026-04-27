@@ -12,3 +12,6 @@ build/
 .vscode/
 *.spec
 !task_creator.spec
+.pytest_cache/
+.specify/
+.claude/

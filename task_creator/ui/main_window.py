@@ -1,5 +1,6 @@
-from PySide6.QtWidgets import QMainWindow, QStackedWidget, QMenuBar, QWidget
+from PySide6.QtWidgets import QMainWindow, QStackedWidget, QMenuBar, QWidget, QToolBar
 from PySide6.QtGui import QAction
+from PySide6.QtCore import Qt
 
 
 class MainWindow(QMainWindow):
@@ -13,6 +14,7 @@ class MainWindow(QMainWindow):
 
         self._pages: dict[str, QWidget] = {}
         self._setup_menu()
+        self._setup_toolbar()
         self._load_pages()
 
     def _setup_menu(self):
@@ -21,6 +23,24 @@ class MainWindow(QMainWindow):
         settings_action = QAction("Settings", self)
         settings_action.triggered.connect(lambda: self.navigate_to("settings"))
         app_menu.addAction(settings_action)
+
+    def _setup_toolbar(self):
+        toolbar = QToolBar("Main", self)
+        toolbar.setMovable(False)
+        self.addToolBar(Qt.ToolBarArea.TopToolBarArea, toolbar)
+
+        spacer = QWidget()
+        spacer.setSizePolicy(
+            spacer.sizePolicy().horizontalPolicy(),
+            spacer.sizePolicy().verticalPolicy(),
+        )
+        from PySide6.QtWidgets import QSizePolicy
+        spacer.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        toolbar.addWidget(spacer)
+
+        settings_action = QAction("⚙ Settings", self)
+        settings_action.triggered.connect(lambda: self.navigate_to("settings"))
+        toolbar.addAction(settings_action)
 
     def _load_pages(self):
         from task_creator.ui.pages.settings_page import SettingsPage
@@ -45,6 +65,7 @@ class MainWindow(QMainWindow):
         self._input_page.requirement_text_ready.connect(self._on_requirement_ready)
         self._pre_processing_page.session_ready.connect(self._on_session_ready)
         self._review_page.go_back.connect(lambda: self.navigate_to("pre_processing"))
+        self._settings_page.go_back.connect(lambda: self.navigate_to("input"))
 
         self.navigate_to("input")
 

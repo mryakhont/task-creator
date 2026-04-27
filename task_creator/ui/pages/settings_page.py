@@ -2,12 +2,14 @@ from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QFormLayout,
     QLineEdit, QPushButton, QGroupBox, QLabel, QScrollArea, QMessageBox,
 )
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, Signal
 
 from task_creator.ui.widgets.connection_status import ConnectionStatusWidget
 
 
 class SettingsPage(QWidget):
+    go_back = Signal()
+
     def __init__(self, parent=None):
         super().__init__(parent)
         self._build_ui()
@@ -104,11 +106,17 @@ class SettingsPage(QWidget):
         google_form.addRow(google_status_row)
         layout.addWidget(google_group)
 
-        # --- Save ---
+        # --- Save / Back ---
+        btn_row = QHBoxLayout()
+        back_btn = QPushButton("← Back")
+        back_btn.clicked.connect(self.go_back)
         self._save_btn = QPushButton("Save Settings")
         self._save_btn.setEnabled(False)
         self._save_btn.clicked.connect(self._save)
-        layout.addWidget(self._save_btn)
+        btn_row.addWidget(back_btn)
+        btn_row.addStretch()
+        btn_row.addWidget(self._save_btn)
+        layout.addLayout(btn_row)
         layout.addStretch()
 
         self._jira_url.textChanged.connect(self._update_save_btn)

@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools>=68"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "task-creator"
@@ -19,6 +19,9 @@ dependencies = [
 
 [project.scripts]
 task-creator = "task_creator.main:main"
+
+[tool.setuptools.packages.find]
+include = ["task_creator*"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-qt>=4"]
