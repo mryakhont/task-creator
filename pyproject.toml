@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-creator"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "PySide6>=6.7",
+  "httpx>=0.27",
+  "keyring>=25",
+  "python-docx>=1.1",
+  "pdfplumber>=0.11",
+  "google-auth-oauthlib>=1.2",
+  "google-api-python-client>=2.130",
+  "platformdirs>=4.2",
+]
+
+[project.scripts]
+task-creator = "task_creator.main:main"
+
+[tool.setuptools.packages.find]
+include = ["task_creator*"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-qt>=4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

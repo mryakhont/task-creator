@@ -336,7 +336,8 @@ QA task (locked):
 | Keychain        | `keytar` (OS keychain for API tokens)                             |
 | State           | Zustand                                                           |
 
-> **Why Electron?** Claude CLI invocation requires subprocess + filesystem access, which Electron provides natively. It also makes local file input, config persistence, and keychain integration straightforward without a backend server.
+> **Why Electron?** Claude CLI invocation requires subprocess + filesystem access, whic
+h Electron provides natively. It also makes local file input, config persistence, and keychain integration straightforward without a backend server.
 
 ---
 
